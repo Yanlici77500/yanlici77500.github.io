@@ -136,7 +136,7 @@ dt{color:var(--muted);font-size:14px}dd{margin:0;font-weight:600;overflow-wrap:a
 <div id="c-l"></div><button id="c-x" type="button" data-en="Cancel">Annuler</button>
 </div></dialog>
 
-<script src="jeux.js?v=2"></script>
+<script src="jeux.js?v=3"></script>
 <script>
 {
 const $ = i => document.getElementById(i);
@@ -191,7 +191,7 @@ const date = g => {
   const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(g.date || '');
   return m ? new Date(+m[1], m[2] - 1, +m[3]).toLocaleDateString(EN ? 'en-GB' : 'fr-FR', {day: 'numeric', month: 'long', year: 'numeric'}) : g.date;
 };
-const infos = g => [[t('État', 'Status'), g.etat], ['Genre', g.genre], [t('Plateforme', 'Platform'), g.plateforme], ['Date', date(g)], [t('Outils', 'Made with'), g.outils]].filter(x => x[1]).map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('');
+const infos = g => [[t('État', 'Status'), g.etat], ['Genre', g.genre], [t('Plateforme', 'Platform'), g.plateforme], ['Date', date(g)], [t('Outils', 'Made with'), g.outils], [t('En collaboration avec', 'In collaboration with'), g.avec]].filter(x => x[1]).map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('');
 const ouvre = (nom, u, classe) => { const a = document.createElement('a'); a.className = classe; a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = nom; return a; };
 function bouton(place, g) {
   const pages = Object.entries(g.liens || {}).filter(x => lien(x[1])), mot = t('Jouer', 'Play');
@@ -210,7 +210,7 @@ $('choix').addEventListener('click', e => { if (e.target === $('choix')) $('choi
 function carte(g) {
   const el = document.createElement('a');
   el.className = 'box'; el.href = '#jeu-' + g.id;
-  el.innerHTML = `<div class="art"></div><div class="txt"><h3>${esc(g.titre)}</h3><p>${[g.etat, g.genre, g.plateforme, date(g)].filter(Boolean).map(esc).join(' · ')}</p></div>`;
+  el.innerHTML = `<div class="art"></div><div class="txt"><h3>${esc(g.titre)}</h3><p>${[g.etat, g.genre, g.plateforme, date(g), g.avec && t('avec ', 'with ') + g.avec].filter(Boolean).map(esc).join(' · ')}</p></div>`;
   art(el.firstChild, g);
   return el;
 }
@@ -222,7 +222,7 @@ function rendre() {
   const mots = plain($('q').value).split(/\s+/).filter(Boolean), tri = $('tri').value, filtre = plat || mots.length;
   $('g-t').textContent = filtre ? t('Résultats', 'Results') : t('Autres jeux', 'Other games');
   // Le jeu en vedette n'est répété dans la grille que s'il répond à une recherche
-  const vus = jeux.filter(g => filtre ? (!plat || g.plateforme === plat) && mots.every(m => plain([g.titre, g.genre, g.plateforme, g.outils, g.description, date(g)].join(' ')).includes(m)) : g !== une);
+  const vus = jeux.filter(g => filtre ? (!plat || g.plateforme === plat) && mots.every(m => plain([g.titre, g.genre, g.plateforme, g.outils, g.description, g.avec, date(g)].join(' ')).includes(m)) : g !== une);
   vus.sort((a, b) => tri === 'az' ? a.titre.localeCompare(b.titre, LANGUE) : tri === 'old' ? b.rang - a.rang : a.rang - b.rang);
   $('grid').replaceChildren(...vus.map(g => cartes.get(g.id)));
   if (filtre && !vus.length) message(t('Aucun jeu trouvé', 'No games found'), t('Essaie un autre mot ou une autre plateforme.', 'Try another word or platform.')); else message();

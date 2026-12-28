@@ -19,6 +19,7 @@ window.SITE = {
 //            plusieurs, le visiteur choisit. Ils commencent par https://
 //  - date  : année-mois-jour, par exemple "2026-12-28"
 //  - etat  : "Jouable", "En développement", "Prototype" ou "Archivé"
+//  - avec  : les personnes avec qui tu as fait le jeu (enlève la ligne sinon)
 //  - image : mets l'image dans le dossier "images" (laisse "" s'il n'y en a
 //            pas : une jaquette avec le titre est créée toute seule)
 //  - description : entre deux accents graves ` `, saute une ligne pour
@@ -60,6 +61,41 @@ This is a test version (0.2.0). Tell me where you got stuck, what felt strange, 
 Warning: jump scares and flickering lights. Your progress is not saved if you quit.
 
 You need Windows 10 or 11 (64-bit) and a gaming graphics card. The game is in English, French, Spanish and German. Unzip the whole folder before running "Room 12.exe".`
+    }
+  },
+  {
+    titre: "Forgotten School: Chapter 1",
+    liens: {
+      "Game Jolt": "https://gamejolt.com/games/PlaygroundsDownfall/980324",
+      "itch.io": "https://shrimpsdevs.itch.io/forgottenschool-chapter1"
+    },
+    plateforme: "PC",
+    genre: "Horreur, énigmes",
+    etat: "Jouable",
+    date: "2025-03-18",
+    outils: "Unreal Engine",
+    avec: "Evrost",
+    image: "images/forgotten-school.webp",
+    description: `Cette école a été fermée, puis abandonnée. Avec le temps, tout le monde l'a oubliée. Aujourd'hui, tu te tiens seul devant ses portes. Et elles ne sont pas fermées.
+
+En 2039, tu es entré dans une garderie. Pourquoi ?
+
+Commandes : ZQSD pour bouger, E ou la souris pour interagir, F pour la lampe torche. La manette marche aussi.
+
+Le jeu tourne sur Windows, en français, anglais et espagnol. Sur Game Jolt, il s'appelle « Playground's Downfall: Chapter 1 ».
+
+Attention : jeu réservé aux 18 ans et plus, avec de la violence et du sang.`,
+    en: {
+      genre: "Horror, puzzle",
+      description: `This school was closed, then abandoned. Over time, everyone forgot about it. Today, you stand alone before its doors. And they are not closed.
+
+You went into a daycare center in 2039. Why?
+
+Controls: WASD to move, E or mouse to interact, F for the flashlight. Gamepads work too.
+
+The game runs on Windows, in English, French and Spanish. On Game Jolt, it is called "Playground's Downfall: Chapter 1".
+
+Warning: for ages 18 and over, with violence and blood.`
     }
   }
 ];

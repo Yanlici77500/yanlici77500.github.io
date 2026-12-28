@@ -15,7 +15,9 @@ window.SITE = {
 // liste et change les textes. N'oublie pas la virgule après l'accolade.
 // Le premier jeu de la liste est celui affiché en grand.
 //
-//  - lien  : doit commencer par https:// (laisse "" s'il n'y en a pas)
+//  - liens : les pages où jouer. Avec un seul lien, "Jouer" l'ouvre ; avec
+//            plusieurs, le visiteur choisit. Ils commencent par https://
+//  - date  : année-mois-jour, par exemple "2026-12-28"
 //  - etat  : "Jouable", "En développement", "Prototype" ou "Archivé"
 //  - image : mets l'image dans le dossier "images" (laisse "" s'il n'y en a
 //            pas : une jaquette avec le titre est créée toute seule)
@@ -28,11 +30,14 @@ window.SITE = {
 window.JEUX = [
   {
     titre: "Room 12",
-    lien: "https://gamejolt.com/games/chambre-12/1139375",
+    liens: {
+      "Game Jolt": "https://gamejolt.com/games/chambre-12/1139375",
+      "itch.io": "https://yanlici.itch.io/chambre-12"
+    },
     plateforme: "PC",
     genre: "Horreur",
     etat: "En développement",
-    annee: "2026",
+    date: "2026-12-28",
     outils: "Unreal Engine",
     image: "images/room-12.webp",
     description: `Tu es dans le couloir d'une maison fermée à clé, avec une lampe torche pour seule lumière. Et quelque chose marche dans le noir.

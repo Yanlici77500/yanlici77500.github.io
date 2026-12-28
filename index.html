@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Les jeux que j'ai créés</title>
+<meta name="description" content="Jeux vidéo jouables ou en cours de développement : images, descriptions et liens pour y jouer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f1413">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23c62f27'/%3E%3Cpath d='M11 8l14 8-14 8z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0f1413;--field:#17302e;--card:#1a2321;--line:#4a5a56;--ink:#eef1ec;--muted:#a9b8b3;--red:#c62f27}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;font-stretch:112%;line-height:1.05;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+p{margin:0}
+[hidden]{display:none!important}
+:root{--g:max(5vw,16px,(100vw - 1240px)/2)}
+.in{padding-inline:var(--g)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+header .in{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;justify-content:space-between;padding-block:20px}
+h1{font-size:22px}
+#langues{display:flex;gap:18px}
+#langues a{color:var(--muted);text-decoration:none;font-weight:600;font-size:15px;padding:10px 0;border-bottom:2px solid transparent}
+#langues a:hover{color:var(--ink)}
+#langues a[aria-current]{color:var(--ink);border-color:var(--red)}
+header p{color:var(--muted);font-size:15px;margin-top:4px;max-width:60ch;overflow-wrap:anywhere}
+
+button,.btn{font:600 15px/1.2 Archivo,"Helvetica Neue",Arial,sans-serif;min-height:44px;padding:10px 20px;border-radius:3px;border:1px solid transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit;background:none;transition:background .15s,border-color .15s}
+.play{background:var(--red);color:#fff}
+.play:hover{background:#a8241d}
+.line{border-color:var(--line)}
+.line:hover{border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+#une{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--field);min-height:min(620px,72vh)}
+#une>.art{grid-column:2;grid-row:1;aspect-ratio:auto;height:100%;min-height:440px;position:relative}
+#une>.art>*{position:absolute;inset:0}
+#u-t{grid-row:1;align-self:center;padding:clamp(28px,4vw,56px) clamp(24px,4vw,56px) clamp(28px,4vw,56px) var(--g)}
+#u-t h2{font-size:clamp(38px,5vw,52px);margin-top:6px}
+#u-t>p{color:#cfdad6}
+#u-d{margin-top:18px;white-space:pre-line;max-width:52ch;overflow-wrap:anywhere}
+#u-t .row{margin-top:26px}
+@media(max-width:1200px){#une{grid-template-columns:minmax(0,1fr)}#une>.art{grid-column:1;min-height:0;height:auto;aspect-ratio:16/9}#u-t{grid-row:2;padding-inline:var(--g)}}
+@media(min-width:680px) and (max-width:1200px){#u-t{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:48px;align-self:start}#u-t>*{grid-column:1}#u-t>dl{grid-column:2;grid-row:1/5;margin:8px 0 0;padding:0;border:0;align-self:start}}
+
+main{padding-block:clamp(32px,4.5vw,60px) 72px}
+main h2{font-size:26px}
+#tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px) auto;gap:12px;align-items:center;margin-bottom:26px}
+#chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 22px}
+#chips button{padding:8px 0;border-radius:0;color:var(--muted);border-width:0 0 2px}
+#chips button:hover{color:var(--ink)}
+#chips button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--red)}
+@media(max-width:760px){#tools{grid-template-columns:minmax(0,1fr)}}
+input,select{font:400 16px/1.4 Archivo,"Helvetica Neue",Arial,sans-serif;width:100%;min-height:46px;padding:10px 12px;border-radius:3px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input:focus,select:focus{border-color:var(--ink)}
+::placeholder{color:#8b9b96;opacity:1}
+
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:36px 24px}
+.box{display:block;color:var(--ink);text-decoration:none}
+.box .art{transition:filter .2s}
+.box:hover .art{filter:brightness(1.15)}
+.box:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.art{aspect-ratio:16/9;background:var(--card);overflow:hidden}
+.art img{display:block;width:100%;height:100%;object-fit:cover}
+.txt{padding-top:14px;display:grid;gap:5px}
+.txt h3{font-size:21px}
+.txt p{color:var(--muted);font-size:15px}
+.cov{width:100%;height:100%;container-type:size;display:flex;align-items:flex-end;position:relative;background:var(--a)}
+.cov::before{content:"";position:absolute;inset:0;background:var(--f)}
+.cov span{position:relative;padding:6cqi;font-weight:800;font-stretch:120%;font-size:clamp(18px,9cqi,64px);line-height:1;color:#f1efe8;overflow-wrap:anywhere;max-height:94cqb;overflow:hidden}
+
+#state{padding:clamp(28px,5vw,64px) 0;max-width:640px}
+#state h2{font-size:clamp(28px,4vw,40px)}
+#state p{margin:12px 0 22px;color:var(--muted)}
+
+footer{border-top:1px solid #2a3532}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between;padding-block:22px;color:var(--muted);font-size:15px}
+footer strong{color:var(--ink);font-weight:700;overflow-wrap:anywhere}
+footer a{color:var(--ink);text-underline-offset:4px;padding-block:10px}
+
+dialog{border:1px solid #33413d;padding:0;width:min(760px,100% - 24px);max-height:calc(100dvh - 24px);border-radius:4px;background:var(--card);color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgb(4 7 6/.8)}
+.pad{padding:clamp(18px,3.5vw,34px)}
+#fiche h2{font-size:clamp(28px,4.5vw,38px)}
+#f-desc{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:20px;max-width:66ch}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px 20px;margin:20px 0 0;padding-top:16px;border-top:1px solid #3d4d49}
+dt{color:var(--muted);font-size:14px}dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.end{margin-top:26px}
+.x{margin-left:auto}
+</style>
+</head>
+<body>
+<header id="haut"><div class="in"><div><h1 id="nom">Les jeux que j'ai créés</h1><p id="intro">Jeux vidéo jouables ou en cours de développement.</p></div><nav id="langues" aria-label="Langue / Language"><a href="?lang=fr" lang="fr" hreflang="fr">Français</a><a href="?lang=en" lang="en" hreflang="en">English</a></nav></div></header>
+
+<section id="une" aria-labelledby="u-nom" hidden>
+<div class="art" id="u-art"></div>
+<div id="u-t"><p id="u-l" data-en="Latest game">Dernier jeu</p><h2 id="u-nom"></h2><p id="u-d"></p><dl id="u-dl"></dl>
+<div class="row"><a class="btn play" id="u-go" data-en="Play" target="_blank" rel="noopener noreferrer">Jouer</a><a class="btn line" id="u-f" data-en="View details">Lire la fiche</a></div></div>
+</section>
+
+<main class="in" id="corps">
+<div id="tools" hidden>
+<h2 id="g-t">Autres jeux</h2>
+<input id="q" type="search" placeholder="Chercher un jeu, un genre, un outil" aria-label="Chercher un jeu" data-en-placeholder="Search a game, genre or tool" data-en-aria-label="Search games">
+<select id="tri" aria-label="Trier les jeux" data-en-aria-label="Sort games"><option value="new" data-en="Newest first">Plus récents d'abord</option><option value="old" data-en="Oldest first">Plus anciens d'abord</option><option value="az" data-en="A to Z">De A à Z</option></select>
+<div id="chips" role="group" aria-label="Filtrer par plateforme" data-en-aria-label="Filter by platform"></div>
+</div>
+<div id="grid"></div>
+<section id="state" hidden><h2 id="s-t"></h2><p id="s-p"></p></section>
+<noscript><p>Active JavaScript dans ton navigateur pour voir les jeux. / Turn on JavaScript in your browser to see the games.</p></noscript>
+</main>
+
+<footer><div class="in"><strong id="nom2">Les jeux que j'ai créés</strong><span id="total"></span><a href="#haut" data-en="Back to top">Haut de page</a></div></footer>
+
+<dialog id="fiche" aria-labelledby="f-nom">
+<div class="art" id="f-art"></div>
+<div class="pad"><h2 id="f-nom"></h2><dl id="f-dl"></dl><p id="f-desc"></p>
+<div class="row end"><a class="btn play" id="f-go" data-en="Play" target="_blank" rel="noopener noreferrer">Jouer</a><button class="line x" id="f-x" type="button" data-en="Close">Fermer</button></div></div>
+</dialog>
+
+<script src="jeux.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const plain = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+// ---------- Langue : adresse (?lang=en), sinon dernier choix, sinon langue du navigateur ----------
+const demande = new URLSearchParams(location.search).get('lang');
+let LANGUE = /^(fr|en)$/.test(demande) ? demande : '';
+try { if (LANGUE) localStorage.setItem('langue', LANGUE); else LANGUE = localStorage.getItem('langue') || ''; } catch {}
+if (!/^(fr|en)$/.test(LANGUE)) LANGUE = /^fr/i.test(navigator.language || 'fr') ? 'fr' : 'en';
+const EN = LANGUE === 'en', t = (fr, en) => EN ? en : fr;
+document.documentElement.lang = LANGUE;
+for (const a of $('langues').children) if (a.lang === LANGUE) a.setAttribute('aria-current', 'true');
+if (EN) {
+  for (const e of document.querySelectorAll('[data-en]')) e.textContent = e.dataset.en;
+  for (const k of ['placeholder', 'aria-label']) for (const e of document.querySelectorAll('[data-en-' + k + ']')) e.setAttribute(k, e.getAttribute('data-en-' + k));
+  document.querySelector('meta[name=description]').content = 'Video games, playable or in development: pictures, descriptions and links to play them.';
+}
+const ETATS = {'Jouable': 'Playable', 'En développement': 'In development', 'Prototype': 'Prototype', 'Archivé': 'Archived'};
+const lien = u => /^https:\/\//i.test(u || '') ? u : '';
+
+// ---------- Jaquettes sans image : le titre sur un aplat ----------
+const TONS = [['#5a1f1c', '#7d2b26'], ['#1f4a48', '#2c6561'], ['#3a3f47', '#525a65'], ['#5b4a2f', '#7a6440'], ['#2c3a5a', '#3d507a'], ['#4a2f45', '#66415f']];
+const FORMES = [
+  c => `radial-gradient(circle at 76% 30%,${c} 0 26cqb,transparent calc(26cqb + 1px))`,
+  c => `linear-gradient(116deg,transparent 58%,${c} calc(58% + 1px))`,
+  c => `linear-gradient(${c} 0 38%,transparent calc(38% + 1px))`,
+  c => `linear-gradient(90deg,transparent 70%,${c} calc(70% + 1px) 84%,transparent calc(84% + 1px))`,
+  c => `radial-gradient(circle at 100% 0,${c} 0 70cqb,transparent calc(70cqb + 1px))`];
+function dessin(g) {
+  let h = 7; for (const c of g.titre || 'jeu') h = (h * 31 + c.codePointAt(0)) >>> 0;
+  const [a, b] = TONS[h % TONS.length];
+  return `<div class="cov" aria-hidden="true" style="--a:${a}"><span>${esc(g.titre || 'Titre du jeu')}</span></div>`.replace('style="', `style="--f:${FORMES[(h >>> 5) % FORMES.length](b)};`);
+}
+function art(el, g) {
+  if (!g.image) { el.innerHTML = dessin(g); return; }
+  const im = new Image(); im.alt = ''; im.onerror = () => { el.innerHTML = dessin(g); }; im.src = g.image; el.replaceChildren(im);
+}
+
+// ---------- Les jeux viennent de jeux.js, du plus récent au plus ancien ----------
+const site = {...window.SITE, ...(EN && window.SITE?.en)}, jeux = [], pris = new Set();
+for (const g of window.JEUX || []) {
+  if (!g?.titre) continue;
+  const base = plain(g.titre).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'jeu';
+  let id = base, k = 2; while (pris.has(id)) id = base + '-' + k++;
+  pris.add(id); jeux.push({...g, ...(EN && {etat: ETATS[g.etat] || g.etat, ...g.en}), id, rang: jeux.length});
+}
+const n = jeux.length, une = jeux[0]; let plat = '';
+
+const infos = g => [[t('État', 'Status'), g.etat], ['Genre', g.genre], [t('Plateforme', 'Platform'), g.plateforme], [t('Année', 'Year'), g.annee], [t('Outils', 'Made with'), g.outils]].filter(x => x[1]).map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('');
+const bouton = (b, g) => { const u = lien(g.lien); b.hidden = !u; if (u) b.href = u; else b.removeAttribute('href'); };
+function carte(g) {
+  const el = document.createElement('a');
+  el.className = 'box'; el.href = '#jeu-' + g.id;
+  el.innerHTML = `<div class="art"></div><div class="txt"><h3>${esc(g.titre)}</h3><p>${[g.etat, g.genre, g.plateforme, g.annee].filter(Boolean).map(esc).join(' · ')}</p></div>`;
+  art(el.firstChild, g);
+  return el;
+}
+const cartes = new Map(jeux.map(g => [g.id, carte(g)]));
+function message(titre, p) { $('state').hidden = !titre; $('s-t').textContent = titre || ''; $('s-p').textContent = p || ''; }
+
+function rendre() {
+  for (const b of $('chips').children) b.setAttribute('aria-pressed', b.dataset.p === plat);
+  const mots = plain($('q').value).split(/\s+/).filter(Boolean), tri = $('tri').value, filtre = plat || mots.length;
+  $('g-t').textContent = filtre ? t('Résultats', 'Results') : t('Autres jeux', 'Other games');
+  // Le jeu en vedette n'est répété dans la grille que s'il répond à une recherche
+  const vus = jeux.filter(g => filtre ? (!plat || g.plateforme === plat) && mots.every(m => plain([g.titre, g.genre, g.plateforme, g.outils, g.description, g.annee].join(' ')).includes(m)) : g !== une);
+  vus.sort((a, b) => tri === 'az' ? a.titre.localeCompare(b.titre, LANGUE) : tri === 'old' ? b.rang - a.rang : a.rang - b.rang);
+  $('grid').replaceChildren(...vus.map(g => cartes.get(g.id)));
+  if (filtre && !vus.length) message(t('Aucun jeu trouvé', 'No games found'), t('Essaie un autre mot ou une autre plateforme.', 'Try another word or platform.')); else message();
+}
+
+// ---------- Fiche d'un jeu : chaque jeu a son adresse, par exemple #jeu-room-12 ----------
+const cible = () => location.hash.startsWith('#jeu-') ? location.hash.slice(5) : '';
+function route() {
+  const g = jeux.find(x => x.id === cible()), d = $('fiche');
+  if (!g) { if (d.open) d.close(); return; }
+  $('f-nom').textContent = g.titre;
+  $('f-desc').textContent = g.description || ''; $('f-desc').hidden = !g.description;
+  $('f-dl').innerHTML = infos(g); bouton($('f-go'), g); art($('f-art'), g);
+  if (!d.open) d.showModal(); d.scrollTop = 0;
+}
+addEventListener('hashchange', route);
+$('fiche').addEventListener('close', () => { if (cible()) history.replaceState(null, '', location.pathname + location.search); });
+$('fiche').addEventListener('click', e => { if (e.target === $('fiche')) $('fiche').close(); });
+$('f-x').onclick = () => $('fiche').close();
+
+// ---------- Mise en place ----------
+if (site.nom) document.title = $('nom').textContent = $('nom2').textContent = site.nom;
+if (site.intro) $('intro').textContent = site.intro;
+if (!window.JEUX) message(t('La liste des jeux ne se charge pas', 'The list of games did not load'), t('Le fichier jeux.js est absent ou contient une erreur, souvent une virgule ou un guillemet oublié.', 'The file jeux.js is missing or has a mistake in it, often a forgotten comma or quote.'));
+else if (!n) message(t('Aucun jeu pour le moment', 'No games yet'), t('Les premiers jeux apparaîtront ici dès leur ajout.', 'The first games will show up here once added.'));
+else {
+  $('total').textContent = n + (n > 1 ? t(' jeux au catalogue', ' games') : t(' jeu au catalogue', ' game'));
+  $('une').hidden = false; $('u-l').hidden = n < 2;
+  $('u-nom').textContent = une.titre;
+  const ps = String(une.description || '').split(/\n\s*\n/); let r = ps[0];
+  if (ps[1] && r.length + ps[1].length < 420) r += '\n\n' + ps[1];
+  $('u-d').textContent = r; $('u-d').hidden = !r;
+  $('u-dl').innerHTML = infos(une); bouton($('u-go'), une); art($('u-art'), une);
+  $('u-f').href = '#jeu-' + une.id;
+  $('tools').hidden = $('corps').hidden = n < 2;
+  const pl = [...new Set(jeux.map(g => g.plateforme).filter(Boolean))].sort((a, b) => a.localeCompare(b, LANGUE));
+  $('chips').hidden = pl.length < 2;
+  $('chips').append(...['', ...pl].map(p => { const b = document.createElement('button'); b.type = 'button'; b.dataset.p = p; b.textContent = p || t('Toutes les plateformes', 'All platforms'); b.onclick = () => { plat = p; rendre(); }; return b; }));
+  $('q').oninput = $('tri').onchange = rendre;
+  rendre();
+}
+route();
+}
+</script>
+</body>
+</html>

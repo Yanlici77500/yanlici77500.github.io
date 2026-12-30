@@ -37,15 +37,13 @@ window.JEUX = [
     },
     plateforme: "PC",
     genre: "Horreur",
-    etat: "En développement",
+    etat: "Jouable",
     date: "2026-12-28",
     outils: "Unreal Engine",
     image: "images/room-12.webp",
     description: `Tu es dans le couloir d'une maison fermée à clé, avec une lampe torche pour seule lumière. Et quelque chose marche dans le noir.
 
 Fouille les pièces, trouve les clés et sors. Accroupis-toi pour ne pas être entendu, cache-toi, retiens ta respiration. Économise tes piles et lis les notes pour comprendre ce qui s'est passé ici. Il y a 2 fins.
-
-C'est une version de test (0.2.0) : dis-moi où tu es resté bloqué, ce qui t'a paru bizarre et si le jeu ramait, en précisant ta carte graphique.
 
 Attention : sursauts et lumières qui clignotent. La progression n'est pas sauvegardée si tu quittes.
 
@@ -55,8 +53,6 @@ Il faut Windows 10 ou 11 (64 bits) et une carte graphique de jeu. Le jeu est en 
       description: `You are in the hallway of a locked house, with a flashlight as your only light. And something is walking around in the dark.
 
 Search the rooms, find the keys and get out. Crouch so you can't be heard, hide, hold your breath. Save your batteries and read the notes to understand what happened here. There are 2 endings.
-
-This is a test version (0.2.0). Tell me where you got stuck, what felt strange, and whether it ran slowly (with your graphics card).
 
 Warning: jump scares and flickering lights. Your progress is not saved if you quit.
 
